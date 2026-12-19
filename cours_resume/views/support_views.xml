@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_cours_support_list" model="ir.ui.view">
+        <field name="name">cours.support.list</field>
+        <field name="model">cours.support</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="module_code"/>
+                <field name="filiere"/>
+                <field name="professeur_id"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'"/>
+                <field name="date_resume"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_cours_support_form" model="ir.ui.view">
+        <field name="name">cours.support.form</field>
+        <field name="model">cours.support</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_generer_resume" type="object"
+                            string="Générer / régénérer le résumé" class="btn-primary"
+                            invisible="not fichier"
+                            groups="cours_resume.group_prof,base.group_system"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,done"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="module_code"/>
+                            <field name="filiere"/>
+                            <field name="professeur_id"/>
+                        </group>
+                        <group>
+                            <field name="fichier" filename="fichier_nom"
+                                   groups="cours_resume.group_prof,base.group_system"/>
+                            <field name="fichier_nom" invisible="1"/>
+                            <field name="date_resume"/>
+                            <field name="modele_ia"/>
+                            <field name="nb_caracteres"/>
+                        </group>
+                    </group>
+                    <separator string="Résumé généré par l'IA"/>
+                    <field name="resume" readonly="1"
+                           placeholder="Le résumé apparaîtra ici après avoir cliqué sur « Générer »."/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_cours_support_search" model="ir.ui.view">
+        <field name="name">cours.support.search</field>
+        <field name="model">cours.support</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="module_code"/>
+                <group>
+                    <filter name="group_filiere" string="Filière" context="{'group_by': 'filiere'}"/>
+                    <filter name="group_prof" string="Professeur" context="{'group_by': 'professeur_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_cours_support" model="ir.actions.act_window">
+        <field name="name">Supports de cours</field>
+        <field name="res_model">cours.support</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_cours_root" name="Résumés de cours" sequence="10"/>
+    <menuitem id="menu_cours_support" name="Supports de cours"
+              parent="menu_cours_root" action="action_cours_support" sequence="1"/>
+</odoo>
