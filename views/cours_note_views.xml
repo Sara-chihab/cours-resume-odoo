@@ -1,0 +1,61 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_cours_note_list" model="ir.ui.view">
+        <field name="name">cours.note.list</field>
+        <field name="model">cours.note</field>
+        <field name="arch" type="xml">
+            <list string="Notes" editable="top">
+                <field name="name"/>
+                <field name="etudiant_id"/>
+                <field name="filiere"/>
+                <field name="cours_id"/>
+                <field name="note"/>
+                <field name="coefficient"/>
+                <field name="mention"/>
+                <field name="date_evaluation"/>
+                <field name="professeur_id" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_cours_note_form" model="ir.ui.view">
+        <field name="name">cours.note.form</field>
+        <field name="model">cours.note</field>
+        <field name="arch" type="xml">
+            <form string="Note">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="etudiant_id"/>
+                            <field name="filiere"/>
+                            <field name="cours_id"/>
+                        </group>
+                        <group>
+                            <field name="note"/>
+                            <field name="coefficient"/>
+                            <field name="mention" readonly="1"/>
+                            <field name="date_evaluation"/>
+                            <field name="professeur_id"/>
+                        </group>
+                    </group>
+                    <group string="Remarque">
+                        <field name="remarque" nolabel="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_cours_note" model="ir.actions.act_window">
+        <field name="name">Notes</field>
+        <field name="res_model">cours.note</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_cours_note"
+              name="Notes"
+              parent="menu_cours_resume_root"
+              action="action_cours_note"
+              sequence="20"/>
+</odoo>

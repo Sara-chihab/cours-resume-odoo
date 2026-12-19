@@ -1,17 +1,18 @@
-{
-    "name": "Résumé de cours par IA",
-    "version": "1.0",
-    "summary": "Le professeur dépose un support, l'étudiant consulte un résumé généré par IA",
+﻿{
+    "name": "Résumés de Cours IA - ENSIASD",
+    "summary": "Gestion des supports de cours, résumés IA via Ollama et gestion des notes",
+    "version": "20.0.1.0.0",
     "category": "Education",
-    "author": "Trinôme ERP - ENSIASD Taroudant",
+    "author": "Sara Chihab - ENSIASD Taroudant",
+    "license": "LGPL-3",
     "depends": ["base"],
     "data": [
         "security/security.xml",
         "security/ir.model.access.csv",
-        "data/params.xml",
-        "views/support_views.xml",
+        "security/note_security.xml",
+        "views/cours_support_views.xml",
+        "views/cours_note_views.xml",
     ],
-    "application": True,
     "installable": True,
-    "license": "LGPL-3",
+    "application": True,
 }

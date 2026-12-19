@@ -2,3 +2,6 @@ id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_support_prof,cours.support prof,model_cours_support,group_prof,1,1,1,1
 access_support_etudiant,cours.support etudiant,model_cours_support,group_etudiant,1,0,0,0
 access_support_admin,cours.support admin,model_cours_support,base.group_system,1,1,1,1
+access_cours_note_etudiant,cours.note.etudiant,model_cours_note,cours_resume.group_etudiant,1,0,0,0
+access_cours_note_prof,cours.note.prof,model_cours_note,cours_resume.group_prof,1,1,1,1
+access_cours_note_admin,cours.note.admin,model_cours_note,base.group_system,1,1,1,1

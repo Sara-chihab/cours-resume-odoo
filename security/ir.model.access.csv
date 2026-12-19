@@ -1,0 +1,3 @@
+﻿access_cours_note_etudiant,cours.note.etudiant,model_cours_note,cours_resume.group_etudiant,1,0,0,0
+access_cours_note_prof,cours.note.prof,model_cours_note,cours_resume.group_prof,1,1,1,1
+access_cours_note_admin,cours.note.admin,model_cours_note,base.group_system,1,1,1,1
